@@ -17,3 +17,9 @@ class SQLQueryToolInput(BaseModel):
     """Input for the SQL query tool."""
 
     query: str = Field(description="The SQL query to execute that respects the database schema")
+
+
+class TwelveLabsSearchToolInput(BaseModel):
+    """Input for the TwelveLabs content-aware video search tool."""
+
+    query: str = Field(description="Natural-language description of the visual or audio moment to find in the videos")

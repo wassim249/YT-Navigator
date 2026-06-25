@@ -34,6 +34,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Optional content-aware video search & analysis. Install with: pip install -e ".[twelvelabs]"
+twelvelabs = [
+    "twelvelabs>=1.2.8",
+]
 dev = [
     "pytest",
     "pytest-django",

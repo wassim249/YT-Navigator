@@ -115,6 +115,23 @@ graph TD
 
 ![Agent Workflow Diagram](./images/agent_workflow.jpg)
 
+### 5 - 🎬 Content-aware video search (optional, TwelveLabs)
+
+By default the chat agent searches **video transcripts** (semantic + BM25). When [TwelveLabs](https://twelvelabs.io) is configured, the agent gains an extra `twelvelabs_video_search` tool that searches the **actual video content** — what is shown and said on screen (objects, scenes, actions, on-screen text, spoken audio) — using the **Marengo** model, and can analyse a single video with the **Pegasus** model. This surfaces visual moments that transcripts miss (e.g. *"find the part where they show the dashboard"*).
+
+This integration is fully **opt-in and non-breaking**: leave `TWELVELABS_API_KEY` unset and the agent behaves exactly as before.
+
+**Enable it:**
+
+1. Install the optional dependency:
+   ```bash
+   pip install -e ".[twelvelabs]"
+   ```
+2. Get a free API key at [twelvelabs.io](https://twelvelabs.io) (there's a generous free tier), create an [index](https://docs.twelvelabs.io/) for the channel's videos, and set the following in your `.env`:
+   ```bash
+   TWELVELABS_API_KEY=your_key
+   TWELVELABS_INDEX_ID=your_index_id
+   ```
 
 ## 🧰 Technology Stack
 
@@ -130,6 +147,7 @@ graph TD
   - [BM25](https://en.wikipedia.org/wiki/Okapi_BM25) for keyword search
   - [bge-small-en-v1.5](https://huggingface.co/sentence-transformers/BAAI/bge-small-en-v1.5) for embeddings
   - qwen-qwq-32b and llama-3.1-8b-instant from [Groq](http://groq.com/)
+  - [TwelveLabs](https://twelvelabs.io) (optional) for content-aware video search & analysis (Marengo + Pegasus)
 - **⚙️ Data Processing**:
   - [Scrapetube](https://github.com/dermasmid/scrapetube) for scraping videos
   - [youtube-transcript-api](https://pypi.org/project/youtube-transcript-api/) for obtaining transcripts

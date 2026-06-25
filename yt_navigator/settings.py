@@ -210,6 +210,16 @@ EMBEDDING_BATCH_SIZE = os.getenv("EMBEDDING_BATCH_SIZE", 32)
 INSTANT_LLM = os.getenv("INSTANT_LLM", "llama-3.1-8b-instant")
 POWERFUL_LLM = os.getenv("POWERFUL_LLM", "qwen-qwq-32b")
 
+# TwelveLabs (optional): content-aware video search and analysis.
+# When TWELVELABS_API_KEY is unset the integration stays disabled and the
+# transcript-only search pipeline is used unchanged.
+TWELVELABS_API_KEY = os.getenv("TWELVELABS_API_KEY")
+TWELVELABS_INDEX_ID = os.getenv("TWELVELABS_INDEX_ID")
+TWELVELABS_MARENGO_MODEL = os.getenv("TWELVELABS_MARENGO_MODEL", "marengo3.0")
+TWELVELABS_PEGASUS_MODEL = os.getenv("TWELVELABS_PEGASUS_MODEL", "pegasus1.5")
+TWELVELABS_SEARCH_OPTIONS = os.getenv("TWELVELABS_SEARCH_OPTIONS", "visual,audio").split(",")
+TWELVELABS_MAX_TOKENS = int(os.getenv("TWELVELABS_MAX_TOKENS", 2048))
+
 CHECKPOINT_TABLES = ["checkpoint_blobs", "checkpoint_writes", "checkpoints"]
 
 SCRAPER_WORKERS_NUM = os.getenv("SCRAPER_WORKERS_NUM", os.cpu_count())

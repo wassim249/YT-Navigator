@@ -11,6 +11,7 @@ from .agent import (
 )
 from .tools import (
     SQLQueryToolInput,
+    TwelveLabsSearchToolInput,
     VectorDatabaseToolInput,
 )
 from .vectorstore import (
@@ -24,6 +25,7 @@ __all__ = [
     "QueryVectorStoreResponse",
     "VideoSchema",
     "SQLQueryToolInput",
+    "TwelveLabsSearchToolInput",
     "VectorDatabaseToolInput",
     "AgentState",
     "InputAgentState",

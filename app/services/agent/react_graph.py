@@ -24,6 +24,10 @@ from app.schemas import (
     AgentState,
 )
 from app.services.agent.prompts import SYSTEM_PROMPT_TEMPLATE
+from app.services.twelvelabs import (
+    TwelveLabsService,
+    TwelveLabsTools,
+)
 from app.services.vector_database.tools import (
     SQLTools,
     VectorDatabaseTools,
@@ -33,6 +37,10 @@ tools = [
     VectorDatabaseTools.tool(),
     SQLTools.tool(),
 ]
+
+# Opt-in: only expose content-aware video search when TwelveLabs is configured.
+if TwelveLabsService.is_enabled():
+    tools.append(TwelveLabsTools.tool())
 
 model = ChatGroq(
     model_name=settings.POWERFUL_LLM,
